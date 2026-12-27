@@ -69,7 +69,7 @@ body {
   }
 }
 
-@keyframes ticker {
+@keyframes marquee {
   to {
     transform: translateX(-50%);
   }
@@ -94,28 +94,10 @@ a {
   color: inherit;
 }
 
-.ticker,
 .top,
 .shell {
   position: relative;
   z-index: 1;
-}
-
-.ticker {
-  overflow: hidden;
-  background: #f4d5e2;
-  color: #8a4d66;
-  border-bottom: 1px solid var(--line);
-  font-weight: 700;
-  font-size: 0.92rem;
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  padding: 8px 0;
-  animation: ticker 20s linear infinite;
-  white-space: nowrap;
 }
 
 .top {
@@ -188,6 +170,7 @@ a {
   grid-template-columns: minmax(280px, 390px) 1fr;
   grid-template-areas:
     "license license"
+    "brands brands"
     "rates samples";
   gap: 22px;
   padding: 22px 4vw 40px;
@@ -456,6 +439,55 @@ a {
   grid-area: samples;
 }
 
+.brands {
+  grid-area: brands;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0 10px 16px;
+}
+
+.brands-label {
+  flex: none;
+  margin: 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brands-view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+.brands-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite reverse;
+}
+
+.brand-list {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0 8px 0 0;
+  list-style: none;
+}
+
+.brand-chip {
+  background: #fff8fb;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
 .window {
   background: #fff;
   border: 1px solid var(--line);
@@ -686,19 +718,38 @@ a {
 }
 
 .meta {
-  padding: 10px 12px 12px;
+  padding: 10px 12px 14px;
 }
 
-.meta span {
-  display: block;
-  font-size: 0.78rem;
+.meta-label {
+  margin: 0;
+  font-size: 0.7rem;
   font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--pink-deep);
 }
 
-.meta h3 {
+.hook,
+.audience {
   margin: 3px 0 0;
-  font-size: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.hook {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.audience {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.meta .audience + .meta-label,
+.meta .hook + .meta-label {
+  margin-top: 8px;
 }
 
 .niche-tile {
@@ -764,6 +815,7 @@ a {
     grid-template-columns: 1fr;
     grid-template-areas:
       "license"
+      "brands"
       "rates"
       "samples";
   }
@@ -831,6 +883,22 @@ a {
     object-position: center 48%;
   }
 
+  .gallery,
+  .empty {
+    grid-template-columns: 1fr;
+  }
+
+  .brands {
+    display: grid;
+    gap: 8px;
+    padding: 10px 0 12px;
+  }
+
+  .brands-label {
+    padding-left: 14px;
+    font-size: 1rem;
+  }
+
   .license-sign dd {
     font-size: 1.6rem;
   }
@@ -841,8 +909,12 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track,
+  .brands-track,
   .spark {
     animation: none;
+  }
+
+  .brands-view {
+    overflow-x: auto;
   }
 }

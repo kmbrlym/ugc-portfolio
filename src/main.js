@@ -1,7 +1,10 @@
 import { videos as seededVideos } from "./videos.js";
+import { brands } from "./brands.js";
 import { deletePhoto, loadPhoto, savePhoto } from "./library.js";
 
 const gallery = document.querySelector("#gallery");
+const brandsTrack = document.querySelector("#brands-track");
+const MARQUEE_SPEED = 45;
 const monthsValue = document.querySelector("#months-value");
 const totalPrice = document.querySelector("#total-price");
 const bookLink = document.querySelector("#book-link");
@@ -11,13 +14,6 @@ const licensePhoto = document.querySelector("#license-photo");
 const photoInput = document.querySelector("#photo-input");
 const photoPreview = document.querySelector("#photo-preview");
 const photoClear = document.querySelector("#photo-clear");
-
-const CATEGORY_LABELS = {
-  skincare: "Skincare",
-  makeup: "Makeup",
-  jewelry: "Jewelry",
-  tech: "Tech",
-};
 
 const BASE_EMAIL = "kimberlymichela.work@gmail.com";
 const EXTRA_MONTH_PRICE = 30;
@@ -163,13 +159,15 @@ function renderGallery() {
         : `<video src="${fileUrl(video.blob)}" muted playsinline preload="metadata"></video>`;
       return `
         <article class="card">
-          <button class="thumb" type="button" ${playAttr} aria-label="Play ${escapeHtml(video.title)}">
+          <button class="thumb" type="button" ${playAttr} aria-label="Play ${escapeHtml(video.hook || video.title)}">
             ${media}
             <span class="play">Play</span>
           </button>
           <div class="meta">
-            <span>${escapeHtml(CATEGORY_LABELS[video.category] || video.category)}</span>
-            <h3>${escapeHtml(video.title)}</h3>
+            <p class="meta-label">Hook</p>
+            <p class="hook">${escapeHtml(video.hook)}</p>
+            <p class="meta-label">Audience</p>
+            <p class="audience">${escapeHtml(video.audience)}</p>
           </div>
         </article>`;
     })
@@ -307,7 +305,17 @@ photoInput.addEventListener("change", async () => {
   photoInput.value = "";
 });
 
+function renderBrands() {
+  const chips = brands.map((brand) => `<li class="brand-chip">${escapeHtml(brand)}</li>`).join("");
+  // Two identical lists, so the loop restarts without a visible jump.
+  brandsTrack.innerHTML = `<ul class="brand-list">${chips}</ul><ul class="brand-list" aria-hidden="true">${chips}</ul>`;
+  const listWidth = brandsTrack.firstElementChild.getBoundingClientRect().width;
+  brandsTrack.style.animationDuration = `${Math.round(listWidth / MARQUEE_SPEED)}s`;
+}
+
 applyInquiryLinks();
+renderBrands();
+document.fonts?.ready.then(renderBrands);
 updateBooking();
 setFilter("beauty");
 loadPhoto()
