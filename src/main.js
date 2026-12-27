@@ -1,11 +1,5 @@
 import { videos as seededVideos } from "./videos.js";
-import {
-  deletePhoto,
-  loadFiles,
-  loadLinks,
-  loadPhoto,
-  savePhoto,
-} from "./library.js";
+import { deletePhoto, loadPhoto, savePhoto } from "./library.js";
 
 const gallery = document.querySelector("#gallery");
 const monthsValue = document.querySelector("#months-value");
@@ -44,11 +38,12 @@ const INQUIRY_MAILTO = mailtoHref({
   ].join("\n"),
 });
 
+const DEFAULT_PHOTO = "/kimberly.jpg";
+
 let filter = "beauty";
 let selectedVideos = 2;
 let selectedPrice = 180;
 let extraMonths = 0;
-let links = loadLinks();
 let files = [];
 let objectUrls = [];
 
@@ -70,11 +65,7 @@ function thumbUrl(youtubeId) {
 }
 
 function allVideos() {
-  return [
-    ...seededVideos.map((video) => ({ ...video, source: "seed" })),
-    ...links.map((video) => ({ ...video, source: "link" })),
-    ...files.map((video) => ({ ...video, source: "file" })),
-  ];
+  return seededVideos.map((video) => ({ ...video, source: "seed" }));
 }
 
 function currentTotal() {
@@ -222,9 +213,9 @@ function renderPhoto(blob) {
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   photoUrl = "";
   if (!blob) {
-    photoPreview.hidden = true;
-    photoPreview.removeAttribute("src");
-    licensePhoto.classList.remove("has-photo");
+    photoPreview.src = DEFAULT_PHOTO;
+    photoPreview.hidden = false;
+    licensePhoto.classList.add("has-photo");
     photoClear.hidden = true;
     return;
   }
@@ -318,12 +309,7 @@ photoInput.addEventListener("change", async () => {
 
 applyInquiryLinks();
 updateBooking();
-loadFiles()
-  .then((items) => {
-    files = items;
-    setFilter("beauty");
-  })
-  .catch(() => setFilter("beauty"));
+setFilter("beauty");
 loadPhoto()
   .then((blob) => renderPhoto(blob))
   .catch(() => renderPhoto(null));

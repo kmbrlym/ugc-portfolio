@@ -340,6 +340,7 @@ a {
   position: absolute;
   inset: 0;
   object-fit: cover;
+  object-position: center 36%;
 }
 
 .license-photo img[hidden],
@@ -824,6 +825,10 @@ a {
   .license-photo {
     width: 100%;
     height: 220px;
+  }
+
+  .license-photo img {
+    object-position: center 48%;
   }
 
   .license-sign dd {

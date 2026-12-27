@@ -7,4 +7,4 @@ npm install
 npm run dev
 ```
 
-Drop a photo onto the license card. Sample Shorts live in `src/videos.js`.
+The license photo is `public/kimberly.jpg`. Sample Shorts live in `src/videos.js`.
