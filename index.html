@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kimberly · UGC</title>
+    <meta
+      name="description"
+      content="Kimberly’s UGC portfolio: beauty, jewelry, and tech sample videos."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;600;700;800&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        ♡ Kimberly UGC ♡ Beauty ♡ Jewelry ♡ Tech ♡ Skincare ♡ Makeup ♡
+        ♡ Kimberly UGC ♡ Beauty ♡ Jewelry ♡ Tech ♡ Skincare ♡ Makeup ♡
+      </div>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#top">Kimberly</a>
+      <nav class="niche-nav" aria-label="Niches">
+        <button type="button" data-filter="beauty">Beauty</button>
+        <button type="button" data-filter="jewelry">Jewelry</button>
+        <button type="button" data-filter="tech">Tech</button>
+      </nav>
+      <a class="mail" data-email href="mailto:kimberlymichela.work@gmail.com">kimberlymichela.work@gmail.com</a>
+    </header>
+
+    <main id="top" class="shell">
+      <article class="license" id="license" aria-labelledby="license-name">
+        <div class="license-shine" aria-hidden="true"></div>
+        <div class="license-top">
+          <div>
+            <p class="license-kicker">♡ Creator license ♡</p>
+            <h1 id="license-name">Kimberly Michela</h1>
+          </div>
+          <div class="license-badge">
+            <span class="license-seal" aria-hidden="true">♡</span>
+            <p class="license-motto">Pretty videos<br />for pretty brands</p>
+          </div>
+        </div>
+
+        <div class="license-body">
+          <div class="license-photo-wrap">
+            <label class="license-photo" id="license-photo">
+              <input id="photo-input" type="file" accept="image/*" hidden />
+              <img id="photo-preview" alt="Kimberly Michela" hidden />
+              <span class="photo-fallback" id="photo-fallback">♡</span>
+              <span class="photo-hint">Drop a photo</span>
+            </label>
+            <button class="photo-clear" id="photo-clear" type="button" hidden>Remove photo</button>
+          </div>
+
+          <dl class="license-fields">
+            <div>
+              <dt>Name</dt>
+              <dd>Kimberly Michela</dd>
+            </div>
+            <div>
+              <dt>Class</dt>
+              <dd>UGC creator</dd>
+            </div>
+            <div>
+              <dt>Niches</dt>
+              <dd>Beauty · Jewelry · Tech</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd><a data-email href="mailto:kimberlymichela.work@gmail.com">kimberlymichela.work@gmail.com</a></dd>
+            </div>
+            <div class="license-sign">
+              <dt>Signature</dt>
+              <dd>Kimberly Michela</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="license-bottom" aria-hidden="true">
+          <span>♡</span><span>✦</span><span>♡</span><span>✦</span><span>♡</span><span>✦</span>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <section class="window rates" aria-labelledby="rates-title">
+          <div class="window-bar">
+            <span id="rates-title">Rates</span>
+          </div>
+          <div class="window-body">
+            <div class="rates-head">
+              <h2>Pick a pack</h2>
+              <span>CAD</span>
+            </div>
+
+            <div class="packages" role="radiogroup" aria-label="Video packages">
+              <button class="package" type="button" role="radio" aria-checked="false" data-videos="1" data-price="100">
+                <span>1 video</span>
+                <strong>100</strong>
+              </button>
+              <button class="package is-selected" type="button" role="radio" aria-checked="true" data-videos="2" data-price="180">
+                <span>2 videos</span>
+                <strong>180</strong>
+              </button>
+              <button class="package" type="button" role="radio" aria-checked="false" data-videos="3" data-price="260">
+                <span>3 videos</span>
+                <strong>260</strong>
+              </button>
+            </div>
+
+            <div class="ad-run">
+              <div>
+                <p>Ad run</p>
+                <small>30 days included · +30 CAD / extra month</small>
+              </div>
+              <div class="stepper">
+                <button type="button" id="months-minus" aria-label="Fewer extra months">−</button>
+                <strong id="months-value">0</strong>
+                <button type="button" id="months-plus" aria-label="More extra months">+</button>
+              </div>
+            </div>
+            <p class="ad-note">Brands can add extra months later, too.</p>
+
+            <div class="total-row">
+              <span>Total</span>
+              <strong id="total-price">180 CAD</strong>
+            </div>
+
+            <a class="book" id="book-link" href="mailto:kimberlymichela.work@gmail.com">Book this package</a>
+          </div>
+        </section>
+      </aside>
+
+      <section class="window work">
+        <div class="window-bar">
+          <span>Samples</span>
+        </div>
+        <div class="window-body">
+          <div class="work-head">
+            <h2>Samples</h2>
+            <div class="filters" role="tablist" aria-label="Video categories">
+              <button class="chip is-active" type="button" data-filter="beauty">Beauty</button>
+              <button class="chip" type="button" data-filter="jewelry">Jewelry</button>
+              <button class="chip" type="button" data-filter="tech">Tech</button>
+            </div>
+          </div>
+
+          <div class="gallery" id="gallery" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
